@@ -1,0 +1,6 @@
+{
+  "name": "Verve Market",
+  "description": "Precision hardware storefront with side-by-side comparison, wishlist, price-drop alerts, AI shopping assistant, and admin catalog management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

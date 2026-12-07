@@ -1,0 +1,296 @@
+import type { CompactProductEntry } from './catalogDataElectronics';
+
+interface BabyBrandConfig {
+  brand: string;
+  mps: [string, string, string?];
+  rating: number;
+  items: Array<[string, string, string, number, number, string, string, string[]]>;
+}
+
+const BABY_BRANDS: BabyBrandConfig[] = [
+  {
+    brand: 'Pampers',
+    mps: ['firstcry', 'amazon-in', 'bigbasket'],
+    rating: 4.7,
+    items: [
+      ['Pampers Premium Care Pants Ultra-Soft Diapers Medium (108 Count)', 'Diapers & Wipes', 'PMP-PRM-M108', 1799, 2499, 'Cotton-Like 360° Soft Belt', '12H Dryness + Wetness Indicator', ['Medium (7–12 Kg) · 108', 'Large · 92']],
+      ['Pampers Active Baby Taped Diapers Newborn (72 Count)', 'Diapers & Wipes', 'PMP-ACT-NB72', 899, 1249, 'Extra Dry Layer + Stretchy Sides', 'Umbilical Cord Friendly Cut', ['Newborn (2–5 Kg) · 72']],
+      ['Pampers All Round Protection Pants Extra Large (104 Count)', 'Diapers & Wipes', 'PMP-ARP-XL104', 1849, 2598, 'Aloe Vera Anti-Rash Lotion', 'Magic Gel Channels · 12H Lock', ['XL (12–17 Kg) · 104']],
+      ['Pampers Pure Protection 99% Water Baby Wipes (Pack of 4 × 72)', 'Diapers & Wipes', 'PMP-WPE-4P', 499, 716, '99% Pure Water + Organic Cotton', '0% Fragrance, Alcohol & Parabens', ['4 × 72 Wipes (288)']],
+      ['Pampers Aloe Vera Gentle Baby Wipes (Pack of 6 × 72)', 'Diapers & Wipes', 'PMP-ALW-6P', 599, 999, 'Aloe Vera + Vitamin E Lotion', 'pH Balanced Dermatologist Tested', ['6 × 72 Wipes (432)']],
+      ['Pampers All Round Protection Pants Small (136 Count)', 'Diapers & Wipes', 'PMP-ARP-S136', 1499, 2099, 'Double Leak Guards', 'Breathable Cottony Softness', ['Small (4–8 Kg) · 136']],
+      ['Pampers Swaddlers Overnight Taped Diapers Medium (84 Count)', 'Diapers & Wipes', 'PMP-SWD-M84', 1549, 2099, 'BreatheFree Liner · Air Channels', 'Gentle On Delicate Newborn Skin', ['Medium · 84 Count']],
+      ['Pampers Active Baby Pants XXL Toddler Diapers (72 Count)', 'Diapers & Wipes', 'PMP-ARP-XXL72', 1749, 2399, 'Anti-Rash Aloe + 360° Fit', 'Active Toddler Comfort', ['XXL (15–25 Kg) · 72']],
+    ],
+  },
+  {
+    brand: 'Huggies',
+    mps: ['firstcry', 'amazon-in', 'bigbasket'],
+    rating: 4.6,
+    items: [
+      ['Huggies Complete Comfort Wonder Pants Large (120 Count)', 'Diapers & Wipes', 'HGG-WNP-L120', 1499, 2299, 'Bubble-Bed Cushioning', '12H Absorption + Triple Leak Guard', ['Large (9–14 Kg) · 120']],
+      ['Huggies Nature Care Organic Cotton Diaper Pants Medium (72)', 'Diapers & Wipes', 'HGG-NTC-M72', 1399, 1899, '100% Natural Organic Cotton', '0% Harsh Chemicals · Soft Fit', ['Medium · 72 Count']],
+      ['Huggies Complete Comfort Wonder Pants Medium (140 Count)', 'Diapers & Wipes', 'HGG-WNP-M140', 1449, 2199, 'Air Fresh Material', 'Soft Elastic Waistband', ['Medium (7–12 Kg) · 140']],
+      ['Huggies Natural Care Thick Baby Wipes with Aloe (Pack of 4 × 72)', 'Diapers & Wipes', 'HGG-WPE-4P', 449, 680, '68% Natural Pulp Fibers', 'Clinically Proven Sensitive Safe', ['4 × 72 Wipes']],
+      ['Huggies Dry Pants Overnight Protection Small (128 Count)', 'Diapers & Wipes', 'HGG-DRY-S128', 1199, 1799, 'Quick-Lock Dry Pad', 'Cushiony Soft Leg Cuffs', ['Small (4–8 Kg) · 128']],
+      ['Huggies Complete Comfort Wonder Pants XL (96 Count)', 'Diapers & Wipes', 'HGG-WNP-XL96', 1549, 2299, '3D Bubble Bed · Breathable', 'Zero Red Marks Fit', ['XL (12–17 Kg) · 96']],
+      ['Huggies Little Swimmers Disposable Swim Pants (12 Count)', 'Diapers & Wipes', 'HGG-SWM-12', 649, 850, 'Does Not Swell In Pool Water', 'Easy-Open Tear Sides', ['Small/Medium · 12']],
+      ['Huggies Newborn Soft Taped Diapers with Umbilical Cut (64)', 'Diapers & Wipes', 'HGG-NB-64', 799, 1099, 'Runny Poo Pocket Back', 'Ultra-Gentle Newborn Liner', ['Newborn · 64 Count']],
+    ],
+  },
+  {
+    brand: 'MamyPoko',
+    mps: ['firstcry', 'amazon-in', 'bigbasket'],
+    rating: 4.6,
+    items: [
+      ['MamyPoko Pants Extra Absorb Diapers Large (124 Count)', 'Diapers & Wipes', 'MPK-EXA-L124', 1399, 2198, 'Crisscross Absorbent Sheet', '12-Hour Deep Absorption', ['Large (9–14 Kg) · 124']],
+      ['MamyPoko Pants Standard Stretchable Medium (140 Count)', 'Diapers & Wipes', 'MPK-STD-M140', 1299, 1998, 'Soft Stretchable Thigh Support', 'Prevents Gaps & Side Leaks', ['Medium (7–12 Kg) · 140']],
+      ['MamyPoko Organic Cotton Extra Soft Pants Medium (66 Count)', 'Diapers & Wipes', 'MPK-ORG-M66', 1199, 1699, 'Organic Cotton Surface', 'Speed Air Wave Dryness', ['Medium · 66 Count']],
+      ['MamyPoko Pants Extra Absorb XL Toddler Pack (96 Count)', 'Diapers & Wipes', 'MPK-EXA-XL96', 1499, 2298, 'Up to 7 Glasses Absorption', 'No Heavy Sagging Core', ['XL (12–17 Kg) · 96']],
+      ['MamyPoko Pants Extra Absorb Newborn (72 Count)', 'Diapers & Wipes', 'MPK-EXA-NB72', 699, 999, 'Coconut Oil Extract Liner', 'Breathable Cottony Cover', ['Newborn · 72 Count']],
+      ['MamyPoko Extra Clean Purified Water Baby Wipes (Pack of 4)', 'Diapers & Wipes', 'MPK-WPE-4P', 399, 596, 'Purified Water + Soft Mesh', 'Alcohol & Paraben Free', ['4 × 72 Wipes']],
+      ['MamyPoko Pants Extra Absorb Small (132 Count)', 'Diapers & Wipes', 'MPK-EXA-S132', 1199, 1849, 'Crisscross Sheet · 12H', 'All-Night Dry Comfort', ['Small · 132 Count']],
+      ['MamyPoko Pants Extra Absorb XXL (64 Count)', 'Diapers & Wipes', 'MPK-EXA-XXL64', 1449, 2198, 'Wide Elastic Waistband', 'Active Toddler Protection', ['XXL (15–25 Kg) · 64']],
+    ],
+  },
+  {
+    brand: 'Himalaya Baby',
+    mps: ['firstcry', 'amazon-in', 'bigbasket'],
+    rating: 4.7,
+    items: [
+      ['Himalaya Gentle Baby Bath Chickpea & Fenugreek (400ml)', 'Baby Care', 'HMB-GBB-400', 279, 345, 'Chickpea + Green Gram + Fenugreek', 'Soap-Free Tear-Free Cleanser', ['400ml Pump', '800ml Pump']],
+      ['Himalaya Baby Massage Oil Olive & Winter Cherry (500ml)', 'Baby Care', 'HMB-BMO-500', 389, 495, 'Olive Oil + Ashwagandha', 'Nourishes & Promotes Growth', ['500ml Bottle']],
+      ['Himalaya Gentle Baby Shampoo Hibiscus & Chickpea (400ml)', 'Baby Care', 'HMB-GBS-400', 289, 360, 'Hibiscus + Chickpea Protein', 'No-Tears Soft Detangled Hair', ['400ml Pump']],
+      ['Himalaya Baby Lotion Almond Oil & Olive Oil (400ml)', 'Baby Care', 'HMB-BBL-400', 295, 365, 'Almond Oil + Licorice', 'Daily Long-Lasting Softness', ['400ml Pump']],
+      ['Himalaya Gentle Baby Wipes Aloe & Indian Lotus (Pack of 4 × 72)', 'Diapers & Wipes', 'HMB-WPE-4P', 499, 760, 'Aloe Vera + Indian Lotus', 'Alcohol & Lanolin Free', ['4 × 72 Wipes']],
+      ['Himalaya Diaper Rash Cream Almond Oil & Yashada Bhasma (100g)', 'Baby Care', 'HMB-DRC-100', 239, 290, 'Almond Oil + Aloe + Zinc', 'Soothes Redness & Friction', ['100g Tube']],
+      ['Himalaya Extra Moisturizing Baby Soap (Pack of 4 × 125g)', 'Baby Care', 'HMB-EMS-4P', 279, 340, 'Indian Aloe + Almond Oil', 'Clinically Tested Dry Skin', ['4 × 125g Pack']],
+      ['Himalaya Baby Powder Vetiver & Olive Oil (400g)', 'Baby Care', 'HMB-BPD-400', 219, 275, 'Khus Grass + Olive Oil', 'Keeps Baby Cool & Dry', ['400g Bottle']],
+    ],
+  },
+  {
+    brand: 'Sebamed Baby',
+    mps: ['firstcry', 'nykaa', 'amazon-in'],
+    rating: 4.8,
+    items: [
+      ['Sebamed Baby Lotion pH 5.5 Chamomile & Allantoin (400ml)', 'Baby Care', 'SMB-BLN-400', 1120, 1270, 'pH 5.5 + 7% Lipid Compound', 'Made in Germany · Fast Absorb', ['400ml Pump']],
+      ['Sebamed Children\'s Shampoo Tear-Free pH 5.5 (500ml)', 'Baby Care', 'SMB-SHP-500', 1290, 1460, 'Chamomile · 100% Soap-Free', 'Protects Delicate Baby Scalp', ['500ml Pump']],
+      ['Sebamed Baby Diaper Rash Cream Titanium & Panthenol (100ml)', 'Baby Care', 'SMB-DRC-100', 595, 675, 'Panthenol + Squalane + pH 5.5', 'Rapid Relief From Diaper Rash', ['100ml Tube']],
+      ['Sebamed Baby Protective Facial Cream Vitasqualane (50ml)', 'Baby Care', 'SMB-PFC-50', 540, 610, 'Vitasqualane + Vitamin E', 'Prevents Cheek Chapping & Drool', ['50ml Tube']],
+      ['Sebamed Baby Soothing Massage Oil Soya & Wheatgerm (150ml)', 'Baby Care', 'SMB-MSO-150', 580, 660, '95% Natural Soya Oils', 'Gentle Bonding Massage', ['150ml Bottle']],
+      ['Sebamed Baby Cleansing Bar Soap-Free pH 5.5 (100g)', 'Baby Care', 'SMB-CBR-100', 285, 320, 'Inulin + Panthenol + Lecithin', '100% Alkali-Free Newborn Bar', ['100g Bar']],
+      ['Sebamed Baby Powder Extra Soft Olive Oil (200g)', 'Baby Care', 'SMB-BPD-200', 575, 650, 'Allantoin + Olive Oil', 'Reduces Friction & Chafing', ['200g Shaker']],
+      ['Sebamed Baby Sun Lotion SPF 50+ Waterproof (200ml)', 'Baby Care', 'SMB-SUN-200', 1490, 1690, 'Triple UV + Vitamin E', '6h Water Resistant Pediatric', ['200ml Bottle']],
+    ],
+  },
+  {
+    brand: "Johnson's Baby",
+    mps: ['firstcry', 'amazon-in', 'bigbasket'],
+    rating: 4.7,
+    items: [
+      ["Johnson's Baby Top-to-Toe Mild Bath Wash (500ml)", 'Baby Care', 'JNB-TTT-500', 399, 495, 'No More Tears · pH Balanced', '100% Gentle For Day 1 Newborns', ['500ml Pump']],
+      ["Johnson's Baby CottonTouch Newborn Lotion (500ml)", 'Baby Care', 'JNB-CTL-500', 469, 575, 'Blended With Real Cotton', 'Ultra-Light Zero Sticky Residue', ['500ml Pump']],
+      ["Johnson's Baby No More Tears Mild Shampoo (500ml)", 'Baby Care', 'JNB-SHP-500', 389, 475, 'Hypoallergenic · Zero Parabens', 'As Gentle To Eyes As Pure Water', ['500ml Pump']],
+      ["Johnson's Baby Oil Vitamin E Non-Sticky Massage (500ml)", 'Baby Care', 'JNB-OIL-500', 415, 515, 'Vitamin E Enriched Mineral Oil', 'Locks 10x More Moisture', ['500ml Bottle']],
+      ["Johnson's Baby Milk + Rice Moisturizing Cream (200g)", 'Baby Care', 'JNB-MRC-200', 289, 355, 'Milk Proteins + Rice Extracts', '24H Deep Cheek & Body Nourish', ['200g Tub']],
+      ["Johnson's Baby Skincare Wipes 98% Water (Pack of 4 × 72)", 'Diapers & Wipes', 'JNB-WPE-4P', 499, 720, '98% Purified Water + Silk', 'Soap & Alcohol Free', ['4 × 72 Wipes']],
+      ["Johnson's Baby Blossoms Talc-Free Cornstarch Powder (400g)", 'Baby Care', 'JNB-PWD-400', 285, 345, '100% Pure Cornstarch', 'Absorbs Excess Moisture Safely', ['400g Bottle']],
+      ["Johnson's Baby Bedtime Calming NaturalCalm Lotion (500ml)", 'Baby Care', 'JNB-BTL-500', 449, 549, 'NaturalCalm Aroma Blend', 'Clinically Proven Better Sleep', ['500ml Pump']],
+    ],
+  },
+  {
+    brand: 'Chicco',
+    mps: ['firstcry', 'amazon-in', 'tata-cliq'],
+    rating: 4.7,
+    items: [
+      ['Chicco Baby Moments No-Tears Body Wash & Shampoo (500ml)', 'Baby Care', 'CHC-BM-500', 649, 799, '92% Natural Calendula', 'Italian Pediatric Formula', ['500ml Pump']],
+      ['Chicco Baby Moments Rich Moisturizing Lotion (500ml)', 'Baby Care', 'CHC-LOT-500', 599, 749, 'Sweet Almond Milk', '24H Deep Hydration · Paraben Free', ['500ml Pump']],
+      ['Chicco Well-Being Anti-Colic Feeding Bottle Set (2 × 250ml)', 'Baby Care', 'CHC-WBB-2P', 699, 849, 'Physio Silicone Soft Teat', 'Clinically Tested Anti-Colic', ['2 × 250ml']],
+      ['Chicco Pocket Snack Portable Booster High Chair', 'Baby Care', 'CHC-PKS-01', 3999, 4990, '3-Height Adjustable · Tray', 'Compact Fold · 6–36 Months', ['Sage Green', 'Grey']],
+      ['Chicco SterilNatural 2-in-1 Electric Steam Sterilizer', 'Baby Care', 'CHC-STR-2N1', 4299, 5490, 'Kills 99.9% Germs in 5 Mins', 'Fits 6 Bottles · 24H Sterile', ['White/Grey']],
+      ['Chicco Next2Me Essential Co-Sleeping Baby Crib', 'Baby Care', 'CHC-N2M-01', 16990, 20990, '6-Height + Mesh Breathable', 'Includes Mattress & Travel Bag', ['Stone Grey']],
+      ['Chicco Baby Laundry Detergent Odor-Off Gentle (1.5L)', 'Baby Care', 'CHC-LND-1.5', 799, 999, 'Hypoallergenic Aloe Formula', '27 Washes · Dermatologist Tested', ['1.5L Bottle']],
+      ['Chicco KeyFit 30 Infant Car Seat with Base', 'Baby Care', 'CHC-KF30-01', 13990, 16990, 'EPS Energy-Absorbing Foam', '5-Point Harness · 0–13 Kg', ['Graphite']],
+    ],
+  },
+  {
+    brand: 'Philips Avent',
+    mps: ['firstcry', 'amazon-in', 'nykaa'],
+    rating: 4.8,
+    items: [
+      ['Philips Avent 3-in-1 Electric Steam Bottle Sterilizer', 'Baby Care', 'AVT-SCF284', 5299, 6495, 'Kills 99.9% Germs · 6 Mins', 'Modular Compact Size · 6 Bottles', ['White']],
+      ['Philips Avent Fast Electric Baby Bottle & Food Warmer', 'Baby Care', 'AVT-SCF358', 3299, 3995, 'Warms 150ml Milk in 3 Mins', 'Smart Temp Control + Defrost', ['White']],
+      ['Philips Avent Natural Response Glass Bottle (240ml)', 'Baby Care', 'AVT-SCY933', 995, 1195, 'Pharmaceutical Borosilicate', 'Heat & Thermal Shock Resistant', ['240ml Glass']],
+      ['Philips Avent Ultra Air Orthodontic Soothers (2-Pack)', 'Baby Care', 'AVT-SCF085', 595, 695, '4 Extra-Large Air Holes', 'Sterilizing Carry Case Included', ['0–6m · 2-Pack', '6–18m · 2-Pack']],
+      ['Philips Avent Manual Comfort Natural Motion Breast Pump', 'Baby Care', 'AVT-SCF430', 2899, 3495, 'Soft Adaptive Silicone Cushion', 'Compact Lightweight Travel', ['Manual + 125ml Bottle']],
+      ['Philips Avent My Bendy Straw Sipper Cup (300ml)', 'Baby Care', 'AVT-SCF798', 645, 745, 'Leak-Free Integrated Valve', 'Lower Bent Straw · 12m+', ['300ml · Blue/Green']],
+      ['Philips Avent Anti-Colic AirFree Vent Bottle (260ml)', 'Baby Care', 'AVT-SCF813', 645, 745, 'Locks Milk In · Keeps Air Out', 'Reduces Colic, Gas & Reflux', ['260ml Bottle']],
+      ['Philips Avent DECT Audio Baby Monitor Zero Interference', 'Baby Care', 'AVT-SCD502', 5995, 6995, 'DECT Private Encrypted Link', 'Nightlight + 300m Range', ['White']],
+    ],
+  },
+  {
+    brand: 'Mee Mee',
+    mps: ['firstcry', 'amazon-in', 'flipkart'],
+    rating: 4.4,
+    items: [
+      ['Mee Mee Easy Compact Fold Baby Stroller with Canopy', 'Baby Care', 'MM-STR-01', 4999, 7499, '3-Position Recline + Harness', 'Lockable Swivel Wheels', ['Sky Blue', 'Grey']],
+      ['Mee Mee Mild Baby Liquid Laundry Detergent (1.5L)', 'Baby Care', 'MM-LND-1.5', 499, 699, 'Anti-Bacterial Plant Base', 'Zero Artificial Brighteners', ['1.5L Bottle']],
+      ['Mee Mee Liquid Cleanser for Feeding Bottles & Veggies (1L)', 'Baby Care', 'MM-BLC-1L', 449, 599, '100% Food-Grade Safe', 'Removes Milk Film & Odor', ['1 Litre Refill']],
+      ['Mee Mee Caring Baby Wet Wipes with Aloe (Pack of 3 × 72)', 'Diapers & Wipes', 'MM-WPE-3P', 349, 597, 'Hypoallergenic Chamomile', 'Alcohol & Paraben Free', ['3 × 72 Wipes']],
+      ['Mee Mee 4-in-1 Breathable Ergonomic Baby Carrier', 'Baby Care', 'MM-CRR-4N1', 1599, 2499, 'Padded Lumbar & Shoulder', '0–15 Kg · Breathable Mesh', ['Navy Blue']],
+      ['Mee Mee Cushioned Baby Bath Tub with Anti-Slip Base', 'Baby Care', 'MM-BTB-01', 1299, 1899, 'Drain Plug + Soap Tray', 'BPA-Free Rounded Edges', ['Pastel Blue']],
+      ['Mee Mee Multi-Stage Soft Silicone Teether & Brush Set', 'Baby Care', 'MM-TTH-03', 399, 549, '100% Food-Grade Silicone', 'Soothes Sore Teething Gums', ['3-Piece Set']],
+      ['Mee Mee Foldable Baby Mosquito Net Cot Bed Set', 'Baby Care', 'MM-MSQ-01', 999, 1499, 'Breathable Cotton + Cushion', 'Folds Flat For Travel', ['Pastel Yellow']],
+    ],
+  },
+  {
+    brand: 'LuvLap',
+    mps: ['firstcry', 'amazon-in', 'flipkart'],
+    rating: 4.5,
+    items: [
+      ['LuvLap Sunshine Reversible Handle Baby Stroller', 'Baby Care', 'LVL-SUN-STR', 4999, 7499, 'EN 1888 European Safety', '5-Point Harness + Basket', ['Ocean Blue', 'Grey']],
+      ['LuvLap Galaxy Convertible Baby High Chair (3-in-1)', 'Baby Care', 'LVL-GLX-HC', 4199, 5999, 'Converts To Study Desk', 'Removable Double Food Tray', ['Pastel Blue/White']],
+      ['LuvLap Comfy Baby Hip-Seat Ergonomic Carrier', 'Baby Care', 'LVL-HIP-CR', 1799, 2999, '6 Carrying Positions · 0–15kg', 'Breathable Cotton Mesh', ['Grey Melange']],
+      ['LuvLap Sports ISOFIX Convertible Baby Car Seat (0–25kg)', 'Baby Care', 'LVL-CAR-01', 6499, 9999, 'ECE R44/04 Certified Safety', 'Side Impact + 4 Recline', ['Black/Grey']],
+      ['LuvLap 100% Silicone Anti-Colic Essential Feeding Bottle (250ml)', 'Baby Care', 'LVL-BOT-250', 449, 599, 'BPA-Free Soft Medical Silicone', 'Wide Neck Easy Clean', ['250ml · Peach']],
+      ['LuvLap Royal Cradle Swing with Mosquito Net & Lock', 'Baby Care', 'LVL-CRD-01', 3999, 5499, 'Gentle Swing + Lockable Wheels', 'Washable Cotton Liner', ['Blue/White']],
+      ['LuvLap Aloe Vera Moisturizing Baby Wipes (Pack of 5 × 72)', 'Diapers & Wipes', 'LVL-WPE-5P', 449, 795, 'Vitamin E + Aloe Vera', 'pH Balanced Extra Thick', ['5 × 72 Wipes']],
+      ['LuvLap Digital Non-Contact Infrared Baby Thermometer', 'Baby Care', 'LVL-THM-01', 1299, 1999, '1-Second Instant Forehead Read', 'Fever Color Backlight Alert', ['White/Blue']],
+    ],
+  },
+  {
+    brand: 'R for Rabbit',
+    mps: ['firstcry', 'amazon-in', 'flipkart'],
+    rating: 4.6,
+    items: [
+      ['R for Rabbit Chocolate Ride 2-in-1 Reversible Stroller', 'Baby Care', 'RFR-CHR-STR', 6999, 9999, 'EN 1888 Certified · Suspension', 'One-Hand Fold + Peek Window', ['Black/Gold', 'Grey']],
+      ['R for Rabbit Jack N Jill Grand ISOFIX Car Seat (0–7 Yrs)', 'Baby Care', 'RFR-JNJ-CAR', 7999, 11990, 'ECE R44/04 · 5-Point Harness', '4-Level Recline + Cushion', ['Black/Grey']],
+      ['R for Rabbit Feather Diapers Breathable Pants Large (108)', 'Diapers & Wipes', 'RFR-FTH-L108', 1699, 2398, '100% Rash-Free Pure Water Tech', '12-Hour High Absorption', ['Large · 108 Count']],
+      ['R for Rabbit Marshmallow Smart Folding Baby High Chair', 'Baby Care', 'RFR-MSH-HC', 5299, 7490, '7 Height + 3 Recline Levels', 'PU Leather Wipeable Cushion', ['Pastel Cream']],
+      ['R for Rabbit Tiny Toes T10 Plus Foldable Kids Tricycle', 'Learning Products', 'RFR-TT10-TC', 3499, 4990, 'BIS Certified Plug-N-Play', 'EVA Wheels + Parent Handle', ['Lake Blue', 'Mint']],
+      ['R for Rabbit First Feed Electric Single Breast Pump', 'Baby Care', 'RFR-FFD-BP', 3199, 4490, '16 Suction Modes · USB-C', 'Ultra-Quiet Soft Silicone', ['White']],
+      ['R for Rabbit Road Runner Kick Scooter with LED Wheels', 'Learning Products', 'RFR-RDR-SC', 2399, 3490, '3-Level Height · Lean-to-Steer', 'ABEC-7 Bearings · 3–12 Yrs', ['Blue/Yellow']],
+      ['R for Rabbit Lullabies Automatic Baby Cradle Swing', 'Baby Care', 'RFR-LLB-SW', 7999, 10990, '5 Swing Speeds + Bluetooth', 'Remote Control + Mosquito Net', ['Soft Grey']],
+    ],
+  },
+  {
+    brand: 'Mothercare',
+    mps: ['firstcry', 'myntra', 'amazon-in'],
+    rating: 4.7,
+    items: [
+      ['Mothercare 100% Organic Cotton Baby Sleepsuits (Pack of 3)', 'Baby Clothing', 'MC-SLP-3P', 1699, 2299, '100% Super-Soft Interlock Cotton', 'Nickel-Free Poppers + Scratch Mitts', ['3–6m · Pastel', '6–9m · Safari']],
+      ['Mothercare Pure Cotton Short-Sleeve Bodysuits (Pack of 5)', 'Baby Clothing', 'MC-BDY-5P', 1499, 1999, 'Envelope Neck · Breathable', 'Flat Seams For Gentle Skin', ['0–3m · White/Cloud', '3–6m']],
+      ['Mothercare Hooded 100% Cotton Terry Baby Bath Towel', 'Baby Care', 'MC-TWL-01', 1199, 1599, 'Plush Embroidered Cotton', 'Warm Corner Hood · 75×75cm', ['Ivory Bear', 'Sky Blue']],
+      ['Mothercare Muslin Cotton Breathable Swaddle Wraps (3-Pack)', 'Baby Care', 'MC-SWD-3P', 1399, 1799, '100% Open-Weave Muslin', 'Softens Every Wash · 120×120cm', ['Stars & Clouds · 3P']],
+      ['Mothercare Kids Pure Cotton Floral Twirl Sundress', 'Baby Clothing', 'MC-DRS-01', 1299, 1799, '100% Breathable Poplin', 'Button Back · Soft Lining', ['2–3 Yrs', '3–4 Yrs']],
+      ['Mothercare Boys Pure Cotton Polo & Chino Shorts Set', 'Baby Clothing', 'MC-SET-02', 1499, 1999, '100% Soft BCI Cotton', 'Elasticated Comfort Waist', ['2–3 Yrs', '4–5 Yrs']],
+      ['Mothercare All We Know Chamomile Baby Bedtime Bath (300ml)', 'Baby Care', 'MC-AWK-300', 449, 549, 'Natural Olive Oil + Chamomile', 'Midwife Tested · Hypoallergenic', ['300ml Bottle']],
+      ['Mothercare Soft First-Walker Flexi Canvas Crib Shoes', 'Baby Clothing', 'MC-SHU-01', 999, 1399, 'Non-Slip Flexible Grip Sole', 'Easy Touch-Close Straps', ['6–12m · Navy', '12–18m · Blush']],
+    ],
+  },
+  {
+    brand: 'Carter\'s',
+    mps: ['firstcry', 'amazon-in', 'myntra'],
+    rating: 4.7,
+    items: [
+      ['Carter\'s 4-Piece Cotton Snug-Fit Kids Pyjama Sleep Set', 'Baby Clothing', 'CRT-PJM-4P', 1799, 2499, '100% Ribbed Soft Cotton', 'Covered Elastic Waistband', ['2T · Dinosaurs', '3T · Unicorns']],
+      ['Carter\'s 5-Pack Original Short-Sleeve Cotton Bodysuits', 'Baby Clothing', 'CRT-BDY-5P', 1699, 2299, '100% Cotton · Strong Snaps', 'Expandable Shoulders', ['3–6m · Assorted', '6–9m']],
+      ['Carter\'s 2-Way Zip Cotton Footed Sleep & Play Romper', 'Baby Clothing', 'CRT-RMP-01', 999, 1399, '2-Way Safety Tab Zipper', 'Easy Midnight Diaper Changes', ['0–3m · Woodland', '3–6m']],
+      ['Carter\'s 3-Piece Cardigan, Bodysuit & Pull-On Pant Set', 'Baby Clothing', 'CRT-3PC-01', 1899, 2599, '100% Combed Interlock Cotton', 'Coordinated Gift-Ready Outfit', ['6–9m · Peach', '9–12m · Blue']],
+      ['Carter\'s Toddler French Terry Zip-Up Hoodie Jacket', 'Baby Clothing', 'CRT-HDY-01', 1399, 1899, '100% Cotton French Terry', 'Kangaroo Pockets · Tag-Free', ['2T · Heather Grey', '4T · Navy']],
+      ['Carter\'s Toddler Pull-On Stretch Canvas Cargo Shorts', 'Baby Clothing', 'CRT-SHR-01', 999, 1399, 'Pre-Washed Cotton Canvas', 'Functional Drawstring Waist', ['2T · Khaki', '3T · Olive']],
+      ['Carter\'s Cotton Knit Plush Receiving Blankets (4-Pack)', 'Baby Care', 'CRT-BLK-4P', 1599, 2199, '100% Flannel Cotton · 30×40"', 'Gentle Swaddling & Burp Cloth', ['4-Pack · Pastel']],
+      ['Carter\'s Girls Flutter-Sleeve Eyelet Cotton Sundress', 'Baby Clothing', 'CRT-DRS-02', 1499, 1999, '100% Cotton + Diaper Cover', 'Back Button Placket', ['18m · Mint', '2T · Coral']],
+    ],
+  },
+  {
+    brand: 'Babyhug',
+    mps: ['firstcry', 'amazon-in'],
+    rating: 4.5,
+    items: [
+      ['Babyhug Pro Bubble Bed Pant Style Diapers Large (112 Count)', 'Diapers & Wipes', 'BBH-PRO-L112', 1199, 1899, 'Anti-Rash Aloe + 12H Dry', '360° Soft Elastic Belt', ['Large (9–14 Kg) · 112']],
+      ['Babyhug Daily Moisturizing 99% Water Wipes (Pack of 5 × 72)', 'Diapers & Wipes', 'BBH-WPE-5P', 399, 695, '99% Purified Water + Vitamin E', 'Thick Spunlace · Alcohol Free', ['5 × 72 Wipes']],
+      ['Babyhug 100% Cotton Organic Newborn Gift Set (9 Pieces)', 'Baby Clothing', 'BBH-GFT-9P', 1099, 1599, '100% Breathable Cotton', 'Jhabla, Bib, Cap, Mittens & More', ['0–3m · Sunshine Yellow']],
+      ['Babyhug Wooden Convertible Baby Cot with Rocking Function', 'Baby Care', 'BBH-COT-01', 9499, 13999, 'New Zealand Pine Wood', '3-Level Mattress + Mosquito Net', ['Natural Honey Wood']],
+      ['Babyhug Foldable Double-Sided Waterproof Crawling Play Mat', 'Learning Products', 'BBH-MAT-01', 1599, 2499, 'BPA-Free XPE Cushion Foam', 'Alphabet & Safari Prints · 6×5ft', ['6×5 ft · Reversible']],
+      ['Babyhug 16-Inch Lightweight Kids Preschool Backpack', 'School Bags', 'BBH-BAG-16', 799, 1299, 'Water-Resistant Polyester', 'Padded Straps + Bottle Mesh', ['16" · Dino Blue', '16" · Unicorn Pink']],
+      ['Babyhug Stainless Steel Insulated Kids Sipper Bottle (450ml)', 'School Bags', 'BBH-BTL-450', 599, 899, '304 Steel · Push-Button Straw', 'Leakproof Carry Strap', ['450ml · Pastel Mint']],
+      ['Babyhug Anti-Skid Cotton Baby Crawling Socks (Pack of 6)', 'Baby Clothing', 'BBH-SCK-6P', 399, 599, 'Combed Cotton + Silicone Grip', 'Soft Non-Binding Cuff', ['6–12m · 6-Pack']],
+    ],
+  },
+  {
+    brand: 'Smiggle',
+    mps: ['amazon-in', 'firstcry', 'myntra'],
+    rating: 4.7,
+    items: [
+      ['Smiggle Classic Junior Hardtop 18L Kids School Backpack', 'School Bags', 'SMG-BP-18L', 3499, 4499, '3D Embossed EVA Hardtop', '3 Zip Compartments + Dual Sleeves', ['18L · Galaxy Space', '18L · Pastel Unicorn']],
+      ['Smiggle Double-Decker Insulated Kids Lunchbox', 'School Bags', 'SMG-LNB-02', 1999, 2599, 'BPA-Free Wipeable Lining', '2 Tiered Zip Compartments', ['Mint/Lavender', 'Cobalt Space']],
+      ['Smiggle Hardtop Pop-Out Compartment Pencil Case', 'School Bags', 'SMG-PNC-01', 1699, 2199, 'Embossed Hard Shell', 'Built-In Sharpener & Calculator', ['Pastel Rainbow', 'Navy Rocket']],
+      ['Smiggle Flip-Top Tritan BPA-Free Drink Bottle (650ml)', 'School Bags', 'SMG-BTL-650', 1299, 1699, 'Odor-Resistant Eastman Tritan', 'Spill-Proof Silicone Spout', ['650ml · Lavender', '650ml · Blue']],
+      ['Smiggle Express 22L Senior School Laptop Backpack', 'School Bags', 'SMG-EXP-22', 3999, 4999, '15" Padded Laptop Sleeve', '4 Compartments + Chest Strap', ['22L · Midnight Tie-Dye']],
+      ['Smiggle Scented Silicone Bento 4-Compartment Lunch Box', 'School Bags', 'SMG-BNT-04', 1899, 2399, 'Leakproof Removable Tray', 'Microwave Safe Inner Tray', ['Pastel Pink', 'Teal']],
+      ['Smiggle Classic Trolley 2-in-1 Rolling School Backpack', 'School Bags', 'SMG-TRL-01', 5999, 7499, 'Convertible Trolley + Straps', 'Motion-Activated Light-Up Wheels', ['Galaxy Black', 'Butterfly Lilac']],
+      ['Smiggle Stationery Mega Gift Pack (35 Pieces)', 'Learning Products', 'SMG-STN-35', 1999, 2599, 'Scented Markers, Gel Pens, Pad', 'Reusable Zip Carry Pouch', ['35-Piece · Neon Pastel']],
+    ],
+  },
+  {
+    brand: 'Skip Hop',
+    mps: ['firstcry', 'amazon-in', 'tata-cliq'],
+    rating: 4.7,
+    items: [
+      ['Skip Hop Zoo Little Kid Insulated Toddler Backpack', 'School Bags', 'SKH-ZOO-BP', 2199, 2799, 'Phthalate-Free Easy-Clean', 'Insulated Snack Pouch + Bottle Mesh', ['Fox', 'Unicorn', 'Dino']],
+      ['Skip Hop Zoo Insulated Lunchie Kids Lunch Bag', 'School Bags', 'SKH-ZOO-LB', 1699, 2199, 'Food-Safe Thermal Lining', 'Clips To Zoo Backpack', ['Butterfly', 'Shark']],
+      ['Skip Hop Explore & More 3-Stage Baby Activity Center', 'Learning Products', 'SKH-ACT-3S', 11999, 14999, 'Pediatrician Designed · 4m+', 'Converts To Toddler Play Table', ['Multi Pastel']],
+      ['Skip Hop Moby Smart Sling 3-Stage Baby Bath Tub', 'Baby Care', 'SKH-MBY-TB', 3999, 4999, 'Grows With Baby 0–24m', 'Mesh Comfort Sling + Swivel Hook', ['Whale Blue']],
+      ['Skip Hop Forma Lightweight Quilted Diaper Backpack', 'Baby Care', 'SKH-FRM-DP', 5999, 7499, 'Includes 2 Packing Cubes + Pad', 'Stroller Straps + Insulated Pockets', ['Black', 'Sage']],
+      ['Skip Hop Zoo Stainless Steel Insulated Food Jar (325ml)', 'School Bags', 'SKH-JAR-325', 1899, 2399, '7H Hot / 5H Cold Steel', 'Built-In Spork Holder', ['Owl', 'Narwhal']],
+      ['Skip Hop Silver Lining Cloud Baby Play Gym Activity Mat', 'Learning Products', 'SKH-GYM-01', 6999, 8999, '5 Hanging Sensory Toys + Pillow', 'Plush Oversized Cloud Mat', ['Pastel Sky']],
+      ['Skip Hop Zoo Stainless Steel Straw Water Bottle (350ml)', 'School Bags', 'SKH-BTL-350', 1799, 2299, 'No-Slip Silicone Sleeve', 'Flip-Top Lid + Grab Strap', ['Bee', 'Fox']],
+    ],
+  },
+  {
+    brand: 'Skillmatics',
+    mps: ['amazon-in', 'firstcry', 'flipkart'],
+    rating: 4.7,
+    items: [
+      ['Skillmatics Search and Find Reusable Activity Mats (Ages 3–6)', 'Learning Products', 'SKM-SNF-01', 499, 649, '12 Repeatable Wipe-Clean Mats', '2 Dry-Erase Markers + Duster', ['Ages 3–6']],
+      ['Skillmatics I Can Write Early Learning Reusable Kit', 'Learning Products', 'SKM-ICW-01', 449, 599, 'Letters, Numbers & Shapes', 'Builds Pre-Writing Motor Skills', ['Ages 3–6']],
+      ['Skillmatics Foil Fun Unicorns & Princesses No-Mess Craft Kit', 'Learning Products', 'SKM-FLF-01', 599, 799, '100+ Foam Stickers + Foil Sheets', 'Zero Glue · Travel Friendly Art', ['Unicorns & Princesses', 'Dinosaurs']],
+      ['Skillmatics Brain Games Reusable Logic & STEM Activity Set', 'Learning Products', 'SKM-BRG-01', 499, 649, '12 Critical Thinking Mats', 'Screen-Free Problem Solving', ['Ages 6–10']],
+      ['Skillmatics Poke-in Art Magical Princesses Mess-Free Craft', 'Learning Products', 'SKM-PKA-01', 799, 999, '700+ Fabric Squares + Foam Dolls', 'Creative Tactile Play Ages 4–9', ['Magical Princesses']],
+      ['Skillmatics World Map Interactive Magnetic Puzzle (Ages 5+)', 'Learning Products', 'SKM-WMP-01', 899, 1199, '75 Magnetic Continent Pieces', '150+ Country & Landmark Facts', ['World Geography']],
+      ['Skillmatics Dot It! Animals Mess-Free Sticker Art (500+ Stickers)', 'Learning Products', 'SKM-DTI-01', 499, 649, '8 Double-Sided Canvases', 'Builds Fine Motor Coordination', ['Wild Animals', 'Space']],
+      ['Skillmatics Rapid Rumble Fast-Paced Family STEM Card Game', 'Learning Products', 'SKM-RPR-01', 749, 999, '120 Category Cards + 100 Letters', '2–10 Players · Ages 6+', ['Family Edition']],
+    ],
+  },
+];
+
+export function buildBabyKidsProducts(): CompactProductEntry[] {
+  const out: CompactProductEntry[] = [];
+  for (const group of BABY_BRANDS) {
+    for (let i = 0; i < group.items.length; i++) {
+      const [name, subcategory, model, baseInr, mrpInr, specA, specB, variants] = group.items[i];
+      out.push({
+        brand: group.brand,
+        category: 'Baby & Kids',
+        subcategory,
+        name,
+        model,
+        baseInr,
+        mrpInr,
+        specs: {
+          Safety: specA,
+          Benefit: specB,
+          Quality: 'Child-Safe Certified · Authentic Brand Stock',
+          Care: 'Hygienically Sealed Retail Packaging',
+        },
+        variants,
+        marketplaces: group.mps,
+        rating: Number(Math.min(4.9, Math.max(4.3, group.rating - (i % 3) * 0.05)).toFixed(1)),
+        reviews: 410 + ((i + 1) * 513) % 11200,
+        trending: i === 0 && ['Pampers', 'Huggies', 'Sebamed Baby', 'Chicco', 'Smiggle', 'Skillmatics'].includes(group.brand),
+      });
+    }
+  }
+  return out;
+}
